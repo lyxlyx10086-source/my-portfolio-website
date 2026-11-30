@@ -1,28 +1,32 @@
-LI YUXUAN PORTFOLIO — EDITORIAL ARCHIVE UPGRADE QA
+LI YUXUAN PORTFOLIO — MAINTENANCE / STATIC QA
 Date: 2026-11-30
-Build: Jessica Wells-inspired vertical editorial project detail
+Branch: main
 
-CHANGES
-- Replaced the previous full-screen horizontal detail slideshow with a long-form vertical case-study layout.
-- Added centered project category/title/English title and project introduction.
-- Added an image-led editorial sequence: paired images, offset paired layouts, and full-width single images. Original image files are reused and displayed with natural aspect ratios (object-fit: contain / intrinsic height).
-- Preserved click-to-open image lightbox and keyboard activation through the existing accessible lightbox handler.
-- Added project information and end-of-project return section.
-- Return actions preserve the originating listing route (Archive returns to Archive).
-- Added staggered 3D/clip reveal animation to the ARCHIVE heading, with reduced-motion fallback.
-- Converted the Archive filter panel to a floating overlay to avoid shifting the project feed when opened.
+MAINTENANCE CHANGES
+- Extracted the inline stylesheet from index.html into styles.css. The HTML now links the stylesheet as a separate file for easier maintenance.
+- Moved the Archive filter panel into the filter control's positioning context. Its position now follows the FILTER control instead of relying on fixed desktop/mobile top offsets.
+- Closed filter panels are hidden from keyboard interaction with the inert attribute and aria-hidden state. Both states are updated when the panel opens, closes, or a category is selected.
+- Removed the duplicated absolute-position rules for the Archive filter panel and removed the mobile-only hard-coded top offset.
+- Kept the existing page design, content, animation rules, project records and original image references unchanged.
 
-AUTOMATED SOURCE / ASSET CHECKS
-- Project records: 18; unique IDs: 18.
-- Project image references: 264; unique references: 264; missing: 0.
-- WEBP assets: 265; corrupt images: 0.
-- Static HTML duplicate IDs: 0.
-- Missing static local image/script paths: 0.
-- CSS parser errors: 0.
-- Inline application JS and projects data JS pass Node syntax validation.
+STATIC CHECKS
+- index.html references styles.css and no longer contains an inline style block.
+- styles.css has balanced opening and closing braces.
+- Archive filter markup is nested inside .archive-tools and uses the same local positioning context.
+- Initial, toggle and category-selection filter states update inert and aria-hidden.
+- The former fixed filter offsets (top: 220px and the desktop clamp offset) are absent.
+- Project data parses as JSON: 18 records and 264 image references.
+- All 264 project image references resolve to files in assets/.
+- The repository asset tree was fully enumerated; the tree response was not truncated.
 
-MANUAL CHECK STILL RECOMMENDED
-Please test the finished ZIP in your target desktop browser and on a phone, especially trackpad/mouse interaction, image zoom, filter overlay positioning, and long-page scroll behavior.
+NOT CLAIMED / STILL REQUIRES REAL-DEVICE TESTING
+- A static source check cannot confirm visual layout, touch behavior, actual image loading speed, or deployment status.
+- Please test the live Netlify deployment on at least one desktop browser and one physical phone after deployment.
+- Pay particular attention to Archive filter placement near the top of the page, category selection, page scroll stability, Skills wrapping, Meet contact typography, and project-detail image loading.
 
-PREVIEW
-Extract the ZIP and open li_yuxuan_portfolio/index.html. Keep assets/, projects.json, projects.json.js, README.txt, and AUDIT_REPORT.txt together. Upload the complete folder when deploying.
+FILES
+- index.html: page structure and application behavior
+- styles.css: site styling and responsive rules
+- projects.json.js: project data used by the application
+- projects.json: project data export
+- assets/: original project photographs and portrait
