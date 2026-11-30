@@ -676,7 +676,7 @@ function renderArchive(){
  app.innerHTML = `<div class="page archive-page">
   <header class="archive-heading"><h1 aria-label="ARCHIVE">${[...'ARCHIVE'].map((ch,i)=>`<span style="--char-index:${i}">${ch}</span>`).join('')}</h1></header>
   <div class="archive-tools"><button type="button" class="pill-button archive-filter-button" id="filter-toggle" aria-expanded="${archiveFiltersOpen}" aria-controls="filter-panel">${txt('FILTER','筛选')} <span>${archiveFiltersOpen?'×':'↘'}</span></button></div>
-  <div class="filter-panel ${archiveFiltersOpen?'open':''}" id="filter-panel" role="group" aria-label="${txt('Project category filters','项目类别筛选')}">
+  <div class="filter-panel ${archiveFiltersOpen?'open':''}" id="filter-panel" role="group" aria-hidden="${archiveFiltersOpen?'false':'true'}" aria-label="${txt('Project category filters','项目类别筛选')}">
    ${['All',...cats].map(c=>`<button type="button" class="filter-chip ${archiveFilter===c?'active':''}" data-filter="${escapeHTML(c)}" aria-pressed="${archiveFilter===c}">${c==='All'?txt('ALL','全部'):escapeHTML(catOf(c).toUpperCase())}</button>`).join('')}
   </div>
   <div class="archive-feed" id="archive-feed">${shown.length?shown.map(p=>archiveCard(p,PROJECTS.indexOf(p))).join(''):`<div class="archive-empty">${txt('No projects in this category.','此类别暂无项目。')}</div>`}</div>
@@ -701,6 +701,7 @@ function renderArchive(){
   archiveFiltersOpen=!archiveFiltersOpen;
   panel.classList.toggle('open',archiveFiltersOpen);
   toggle.setAttribute('aria-expanded',String(archiveFiltersOpen));
+  panel.setAttribute('aria-hidden',String(!archiveFiltersOpen));
   const icon=toggle.querySelector('span');
   if(icon)icon.textContent=archiveFiltersOpen?'×':'↘';
  });
