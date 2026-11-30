@@ -7,7 +7,7 @@ PAGES
 - Projects: full project index with List View / Img View toggle. Img View is a four-column staggered image strip; the mouse wheel moves horizontally with eased motion, and touch devices can swipe sideways.
 - Archive: oversized Archive title, expandable category filters and a two-column image-led project archive.
 - Meet: profile, skills and contact details.
-- Project details: a horizontal case-study experience with an opening cover, image gallery pages, project profile, overview and closing page.
+- Project details: a vertical, image-led editorial case study with an opening cover, paired and full-width image spreads, project information and a closing section.
 
 INTERACTIONS
 - Projects / List View uses four equal-width columns aligned to the four fixed vertical guides in the site navigation.
@@ -21,7 +21,7 @@ INTERACTIONS
 HOW TO PREVIEW
 1. Extract the entire ZIP folder.
 2. Open li_yuxuan_portfolio/index.html in a modern browser.
-3. Keep the assets folder and projects.json.js in the same directory as index.html.
+3. Keep styles.css, projects.json.js and the complete assets/ folder alongside index.html.
 
 All 18 original project records and 264 project photographs are retained, together with the portrait image. Project names, roles, categories and dates are sourced from the supplied project data; missing client names and dates are not invented.
 For deployment, upload the complete li_yuxuan_portfolio folder, not only index.html.
@@ -39,4 +39,3 @@ QUALITY CHECKS (2026-11-30)
 
 LATEST UPDATE — EDITORIAL ARCHIVE DETAIL
 Archive project details now use a vertical, image-led editorial layout inspired by the supplied Jessica Wells reference. Project photos are arranged in a mix of paired and full-width spreads, retain their original aspect ratios, and open in the accessible image lightbox. The Archive title uses a staggered reveal animation. The detail back controls return to the listing from which the project was opened.
-GitHub Auto Deploy Test
