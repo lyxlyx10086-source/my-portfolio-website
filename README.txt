@@ -39,3 +39,4 @@ QUALITY CHECKS (2026-11-30)
 
 LATEST UPDATE — EDITORIAL ARCHIVE DETAIL
 Archive project details now use a vertical, image-led editorial layout inspired by the supplied Jessica Wells reference. Project photos are arranged in a mix of paired and full-width spreads, retain their original aspect ratios, and open in the accessible image lightbox. The Archive title uses a staggered reveal animation. The detail back controls return to the listing from which the project was opened.
+GitHub Auto Deploy Test
