@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 /* HOME */
 .home-hero{height:calc(100svh - var(--nav-h));min-height:min(650px,calc(100svh - var(--nav-h)));position:relative;display:flex;align-items:flex-start;justify-content:center}
 .hero-mark-wrap{position:absolute;top:36.5%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
-.hero-mark{font-size:clamp(155px,21.8vw,270px);font-weight:500;line-height:.76;letter-spacing:-.115em;padding-right:.11em;display:block}
+.hero-mark{font-size:clamp(155px,21.8vw,270px);font-weight:500;line-height:.76;letter-spacing:-.115em;padding-right:.11em;display:block}.hero-mark span{display:inline-block;animation:archiveLetterIn .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--char-index)*65ms);transform-origin:50% 100%}
 .hero-meet{display:inline-block;margin-top:78px;font-size:clamp(18px,2.3vw,27px);letter-spacing:-.065em;line-height:1;transition:transform .45s var(--ease),opacity .3s ease}
 .hero-meet:hover{transform:translateY(-5px);opacity:.55}
 .bracket{font-weight:200;margin:0 .12em}
@@ -118,7 +118,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .archive-empty{text-align:center;padding:60px 0 150px;color:#777;font-size:14px}
 /* MEET */
 .meet-page{padding-bottom:0}
-.meet-heading{font-size:clamp(90px,20vw,250px);line-height:.83;letter-spacing:-.105em;text-align:center;font-weight:400;margin:42px 0 72px;white-space:nowrap}
+.meet-heading{font-size:clamp(90px,20vw,250px);line-height:.78;letter-spacing:-.105em;text-align:center;font-weight:400;margin:42px 0 72px;white-space:normal;display:flex;flex-direction:column;align-items:center;gap:.02em}.meet-heading-line{display:block;white-space:nowrap}.meet-heading .letter{display:inline-block;animation:archiveLetterIn .95s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--char-index)*65ms);transform-origin:50% 100%}
 .meet-intro{display:grid;grid-template-columns:25% 25% 25% 25%;padding:0 18px 120px;align-items:start}
 .meet-photo-wrap{grid-column:2;grid-row:1;padding:0 18px 0 0}
 .meet-photo{width:100%;max-width:260px;display:block;filter:grayscale(100%);mix-blend-mode:multiply}
@@ -454,7 +454,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 <body>
 <div id="column-guides" aria-hidden="true"></div>
 <nav id="site-nav" aria-label="Main navigation">
- <a class="nav-cell" data-nav="home" href="#home">(LY)</a>
+ <a class="nav-cell" data-nav="home" href="#home">(LYX)</a>
  <a class="nav-cell" data-nav="projects" href="#projects">(P)</a>
  <a class="nav-cell" data-nav="archive" href="#archive">(A)</a>
  <div class="nav-cell nav-last"><a data-nav="meet" href="#meet">(ME)</a><button class="lang-toggle" id="lang-toggle" aria-label="Switch language">EN / 中文</button></div>
@@ -500,7 +500,7 @@ function navState(route){
    const key = a.dataset.nav;
    const isActive = key === active;
    a.classList.toggle('active', isActive);
-   const labels = {home:'LY',projects:isActive?'PROJECTS':'P',archive:isActive?'ARCHIVE':'A',meet:isActive?'MEET':'ME'};
+   const labels = {home:'LYX',projects:isActive?'PROJECTS':'P',archive:isActive?'ARCHIVE':'A',meet:isActive?'MEET':'ME'};
    a.textContent = `(${labels[key]})`;
    a.setAttribute('aria-current', isActive ? 'page' : 'false');
  });
@@ -520,7 +520,7 @@ function renderHome(){
  const selected = PROJECTS.slice(0,6);
  app.innerHTML = `<div class="page home-page">
    <section class="home-hero" aria-label="LI Yuxuan portfolio opening">
-    <div class="hero-mark-wrap"><span class="hero-mark">LY</span><a class="hero-meet" href="#meet"><span class="bracket">(</span>${txt('MEET','关于我')}<span class="bracket">)</span></a></div>
+    <div class="hero-mark-wrap"><span class="hero-mark" aria-label="LYX"><span style="--char-index:0">L</span><span style="--char-index:1">Y</span><span style="--char-index:2">X</span></span><a class="hero-meet" href="#meet"><span class="bracket">(</span>${txt('MEET','关于我')}<span class="bracket">)</span></a></div>
    </section>
    <section class="home-intro">
     <div class="home-intro-inner reveal">
@@ -644,7 +644,7 @@ function renderMeet(){
   {en:'Illustrator',zh:'Illustrator'}
  ];
  app.innerHTML = `<div class="page meet-page">
-  <h1 class="meet-heading">MEET</h1>
+  <h1 class="meet-heading" aria-label="MEET LYX"><span class="meet-heading-line"><span class="letter" style="--char-index:0">M</span><span class="letter" style="--char-index:1">E</span><span class="letter" style="--char-index:2">E</span><span class="letter" style="--char-index:3">T</span></span><span class="meet-heading-line"><span class="letter" style="--char-index:4">L</span><span class="letter" style="--char-index:5">Y</span><span class="letter" style="--char-index:6">X</span></span></h1>
   <section class="meet-intro">
    <div class="meet-rail"><span>01 / PROFILE</span><span>SPATIAL DESIGN<br>BEIJING / CHINA</span></div>
    <div class="meet-photo-wrap reveal"><img class="meet-photo" src="assets/portrait.webp" alt="Li Yuxuan portrait"></div>
