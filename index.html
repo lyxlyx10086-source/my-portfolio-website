@@ -493,6 +493,47 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
  .hero-meet{margin-top:42px}
 }
 
+
+/* FINAL RESPONSIVE / TYPOGRAPHY REFINEMENTS */
+.skill-list{grid-template-columns:repeat(4,minmax(0,1fr));}
+.skill-list>.skill-item{
+ min-width:0;
+ padding:14px 18px 14px 0;
+ font-size:clamp(15px,1.65vw,21px);
+ line-height:1.22;
+ letter-spacing:-.02em;
+ overflow-wrap:anywhere;
+ word-break:normal;
+ hyphens:auto;
+}
+.meet-contact h2{letter-spacing:-.035em;line-height:.94;}
+.site-footer{align-items:start;row-gap:12px;}
+@media(max-width:760px){
+ .site-footer{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:14px 12px;
+  padding:24px 10px 30px;
+  font-size:9px;
+  line-height:1.5;
+  letter-spacing:.055em;
+ }
+ .site-footer div:nth-child(2){grid-column:auto;text-align:left;}
+ .site-footer div:last-child{grid-column:1/-1;text-align:right;}
+ .skill-list{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .skill-list>.skill-item{
+  padding:12px 12px 12px 0;
+  font-size:14px;
+  line-height:1.25;
+  letter-spacing:-.015em;
+ }
+ .meet-contact h2{
+  font-size:clamp(46px,11vw,82px);
+  letter-spacing:-.025em;
+  line-height:.98;
+  overflow-wrap:anywhere;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -646,7 +687,6 @@ function renderArchive(){
  const updateFeed=()=>{
   const feed=document.getElementById('archive-feed');
   if(!feed)return;
-  const y=window.scrollY;
   const filtered=PROJECTS.filter(p=>archiveFilter==='All'||p.cat===archiveFilter);
   feed.innerHTML=filtered.length?filtered.map(p=>archiveCard(p,PROJECTS.indexOf(p))).join(''):`<div class="archive-empty">${txt('No projects in this category.','此类别暂无项目。')}</div>`;
   document.querySelectorAll('[data-filter]').forEach(item=>{
@@ -656,7 +696,6 @@ function renderArchive(){
   });
   bindProjectOpeners();
   observeReveals();
-  window.scrollTo({top:y,behavior:'instant'});
  };
  toggle.addEventListener('click',()=>{
   archiveFiltersOpen=!archiveFiltersOpen;
@@ -668,6 +707,12 @@ function renderArchive(){
  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
   archiveFilter=btn.dataset.filter;
   updateFeed();
+  archiveFiltersOpen=false;
+  panel.classList.remove('open');
+  panel.setAttribute('aria-hidden','true');
+  toggle.setAttribute('aria-expanded','false');
+  const icon=toggle.querySelector('span');
+  if(icon)icon.textContent='↘';
  }));
  bindProjectOpeners();
  observeReveals();
