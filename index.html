@@ -454,7 +454,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 <body>
 <div id="column-guides" aria-hidden="true"></div>
 <nav id="site-nav" aria-label="Main navigation">
- <a class="nav-cell" data-nav="home" href="#home">(LYX)</a>
+ <a class="nav-cell" data-nav="home" href="#home">(ML)</a>
  <a class="nav-cell" data-nav="projects" href="#projects">(P)</a>
  <a class="nav-cell" data-nav="archive" href="#archive">(A)</a>
  <div class="nav-cell nav-last"><a data-nav="meet" href="#meet">(ME)</a><button class="lang-toggle" id="lang-toggle" aria-label="Switch language">EN / 中文</button></div>
@@ -500,7 +500,7 @@ function navState(route){
    const key = a.dataset.nav;
    const isActive = key === active;
    a.classList.toggle('active', isActive);
-   const labels = {home:'LYX',projects:isActive?'PROJECTS':'P',archive:isActive?'ARCHIVE':'A',meet:isActive?'MEET':'ME'};
+   const labels = {home:'ML',projects:isActive?'PROJECTS':'P',archive:isActive?'ARCHIVE':'A',meet:isActive?'MEET':'ME'};
    a.textContent = `(${labels[key]})`;
    a.setAttribute('aria-current', isActive ? 'page' : 'false');
  });
@@ -520,7 +520,7 @@ function renderHome(){
  const selected = PROJECTS.slice(0,6);
  app.innerHTML = `<div class="page home-page">
    <section class="home-hero" aria-label="LI Yuxuan portfolio opening">
-    <div class="hero-mark-wrap"><span class="hero-mark" aria-label="LYX"><span style="--char-index:0">L</span><span style="--char-index:1">Y</span><span style="--char-index:2">X</span></span><a class="hero-meet" href="#meet"><span class="bracket">(</span>${txt('MEET','关于我')}<span class="bracket">)</span></a></div>
+    <div class="hero-mark-wrap"><span class="hero-mark" aria-label="ML"><span style="--char-index:0">M</span><span style="--char-index:1">L</span></span><a class="hero-meet" href="#meet"><span class="bracket">(</span>${txt('MEET','关于我')}<span class="bracket">)</span></a></div>
    </section>
    <section class="home-intro">
     <div class="home-intro-inner reveal">
@@ -644,7 +644,7 @@ function renderMeet(){
   {en:'Illustrator',zh:'Illustrator'}
  ];
  app.innerHTML = `<div class="page meet-page">
-  <h1 class="meet-heading" aria-label="MEET LYX"><span class="meet-heading-line"><span class="letter" style="--char-index:0">M</span><span class="letter" style="--char-index:1">E</span><span class="letter" style="--char-index:2">E</span><span class="letter" style="--char-index:3">T</span></span><span class="meet-heading-line"><span class="letter" style="--char-index:4">L</span><span class="letter" style="--char-index:5">Y</span><span class="letter" style="--char-index:6">X</span></span></h1>
+  <h1 class="meet-heading" aria-label="MEET ML"><span class="meet-heading-line"><span class="letter" style="--char-index:0">M</span><span class="letter" style="--char-index:1">E</span><span class="letter" style="--char-index:2">E</span><span class="letter" style="--char-index:3">T</span></span><span class="meet-heading-line"><span class="letter" style="--char-index:4">M</span><span class="letter" style="--char-index:5">L</span></span></h1>
   <section class="meet-intro">
    <div class="meet-rail"><span>01 / PROFILE</span><span>SPATIAL DESIGN<br>BEIJING / CHINA</span></div>
    <div class="meet-photo-wrap reveal"><img class="meet-photo" src="assets/portrait.webp" alt="Li Yuxuan portrait"></div>
